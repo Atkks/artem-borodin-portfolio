@@ -1,0 +1,15 @@
+{
+  "source": "TMDB API",
+  "fetched_at_utc": "2026-11-27T10:19:52.313290+00:00",
+  "sample_count": 20,
+  "train_count": 15,
+  "test_count": 5,
+  "random_state": 42,
+  "mae_usd_test": 320885877.31,
+  "baseline_mae_usd_test": 876982626.35,
+  "r2_test": 0.8622,
+  "coefficient": 6.127441906729006,
+  "intercept": 1967510.5487976074,
+  "prediction_for_100m_budget_usd": 614711701.22,
+  "limitation": "Small popularity-biased sample; budget alone does not explain revenue. Not a financial forecast."
+}
