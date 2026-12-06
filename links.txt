@@ -1,8 +1,9 @@
 П12 — Portfolio 2.0. Артём Бородин, 25ИИ-Д-9-2.
 
-Подготовлена локальная версия для просмотра.
-GitHub Pages: публикация после согласования.
-Репозиторий GitHub: ссылка после согласования публикации.
+Сайт GitHub Pages:
+https://atkks.github.io/artem-borodin-portfolio/
+Репозиторий GitHub:
+https://github.com/Atkks/artem-borodin-portfolio
 
 Локальное открытие: распаковать portfolio.zip и открыть index.html.
 
