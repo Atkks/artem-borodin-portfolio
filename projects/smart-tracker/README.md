@@ -6,7 +6,7 @@
 
 ## Как открыть и проверить
 
-Web: https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec
+Web: https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec
 
 Бот: https://t.me/borodin_artem_progress_bot
 
