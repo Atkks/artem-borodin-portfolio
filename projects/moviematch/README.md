@@ -26,7 +26,7 @@ python -m streamlit run app.py
 `config.json` уже настроен. После установки зависимостей приложение запускается без дополнительной настройки API. Запросы TMDB и Gemini через этот вариант проверены.
 
 Дополнительная онлайн-демонстрация для проверки без установки:
-https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies
+https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies
 
 Исходники Streamlit, скриншоты его работы и ML находятся в этой папке. При ошибке Google из-за нескольких аккаунтов публичную демонстрацию можно открыть в приватном окне.
 
