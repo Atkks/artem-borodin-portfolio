@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Игра на реакцию. Нажимайте на цель, собирайте серии попаданий и побейте свой рекорд.">
+<title>Реакция | Артём Бородин</title>
+<style>
+/* CSS задаёт цвета, размеры и расположение элементов. */
+:root{color-scheme:dark;--bg:#111411;--panel:#1a1e1a;--line:#3b453b;--text:#f3f5ec;--muted:#b7c1b4;--lime:#c3f76b;--red:#ff9996}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:5px}button:disabled{cursor:default;opacity:.48}
+main{max-width:1080px;margin:auto;padding:28px 26px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:24px;border-bottom:1px solid var(--line)}.eyebrow{font-size:14px;color:var(--muted);letter-spacing:.07em}.top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--lime)}h1{font-size:clamp(36px,6vw,64px);line-height:1;margin:10px 0 0;font-weight:750;letter-spacing:-.04em}.tag{color:var(--lime);font-size:14px;border:1px solid var(--line);padding:8px 13px;border-radius:100px}
+.layout{display:grid;grid-template-columns:minmax(320px,1fr) 310px;gap:42px;margin-top:28px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:10px 16px;border-left:2px solid var(--line)}.stat:first-child{border-color:var(--lime)}.stat span{display:block;color:var(--muted);font-size:14px}.stat strong{font-size:28px;font-variant-numeric:tabular-nums;font-weight:650}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:#a2aca0;position:relative;display:grid;place-items:center;touch-action:manipulation;user-select:none;transition:background .1s,border-color .1s}.cell span{position:absolute;left:12px;top:8px;font-size:14px}.cell.target{background:var(--lime);color:#15200a;border-color:var(--lime)}.cell.target::after{content:"";width:36%;aspect-ratio:1;border-radius:50%;border:9px solid #203112;box-shadow:inset 0 0 0 8px var(--lime),inset 0 0 0 30px #203112}.cell:not(:disabled):hover{border-color:var(--lime)}.cell:disabled{opacity:1}.cell.miss{background:#542d2b}.board.paused .target::after{visibility:hidden}.board.paused .target{background:var(--panel);color:#a2aca0;border-color:var(--line)}
+.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:16px}.progress{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;width:0;background:var(--lime);transition:width .15s}.message{min-height:48px;margin:16px 0 0;color:var(--lime);font-size:16px}.aside{display:flex;flex-direction:column;gap:22px}h2{font-size:22px;line-height:1.25;margin:0 0 12px}p{margin:0 0 12px;color:var(--muted)}label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.button{border:1px solid var(--line);padding:13px 10px;border-radius:10px;color:var(--text);background:var(--panel);font-weight:650}.primary{grid-column:1/-1;background:var(--lime);color:#17230c;border-color:var(--lime)}.record{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;align-items:center}.record span{color:var(--muted);font-size:14px}.record strong{font-size:28px}.combo{color:var(--lime);font-weight:650;font-size:20px}.rules{font-size:15px}.rules p{margin-bottom:9px}kbd{font:inherit;color:var(--text)}details{border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;color:var(--muted)}details p{margin-top:10px;font-size:14px}.footer{margin-top:26px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}#result{background:var(--panel);border:1px solid var(--lime);padding:18px;border-radius:12px}#result h2{color:var(--lime)}[hidden]{display:none!important}
+@media(max-width:760px){main{padding:20px 18px}.layout{grid-template-columns:1fr;gap:24px}.aside{gap:18px}.board{gap:8px}.top{padding-bottom:20px}.tag{display:none}h1{font-size:42px}.cell{border-radius:12px}.cell.target::after{border-width:7px}.stat{padding:7px 10px}.stat strong{font-size:25px}.message{min-height:24px}.rules{font-size:16px}}
+main{max-width:840px}.layout{grid-template-columns:minmax(280px,420px) minmax(250px,1fr);gap:30px}.stats{margin-bottom:12px}.stat strong{font-size:25px}.top{padding-bottom:18px}h1{font-size:52px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding-bottom:110px}.buttons{position:fixed;bottom:12px;left:12px;right:12px;grid-template-columns:1.2fr 1fr 1fr;z-index:10;background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:14px;margin:0;box-shadow:0 -10px 30px #11141166}.primary{grid-column:auto}.button{font-size:14px;padding:12px 5px}h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><span class="eyebrow">ИГРА НА ВНИМАНИЕ</span><h1>Реакция</h1></div><span class="tag">30 секунд. 9 клеток.</span></header>
+  <div class="layout">
+    <section aria-label="Игровое поле">
+      <div class="stats"><div class="stat"><span>Очки</span><strong id="score">0</strong></div><div class="stat"><span>Время, сек.</span><strong id="time">30</strong></div><div class="stat"><span>Жизни</span><strong id="lives">3</strong></div></div>
+      <div class="board" id="board" aria-label="Поле из девяти клеток"></div>
+      <div class="progress-label"><span>До победы</span><span id="goalText">0 / 200</span></div><div class="progress" role="progressbar" aria-label="Очки до победы" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0" id="progress"><i id="progressBar"></i></div>
+      <p class="message" id="message" role="status" aria-live="polite">Нажми «Начать игру», когда будешь готов.</p>
+    </section>
+    <aside class="aside" aria-label="Настройки и правила">
+      <div><h2>Поймай цель</h2><p>Нажимай на зелёную клетку. Набери 200 очков за 30 секунд.</p><label for="difficulty">Сложность</label><select id="difficulty"><option value="easy">Легко: 2,5 сек. на цель</option><option value="normal" selected>Обычно: 1,8 сек. на цель</option><option value="hard">Сложно: 1,1 сек. на цель</option></select><div class="buttons"><button class="button primary" id="start">Начать игру</button><button class="button" id="pause" disabled>Пауза</button><button class="button" id="restart" disabled>Заново</button></div></div>
+      <div id="result" hidden role="status"><h2 id="resultTitle"></h2><p id="resultText"></p></div>
+      <div class="record"><span>Рекорд на этой сложности</span><strong id="best">0</strong></div>
+      <div><span class="eyebrow">СЕРИЯ ПОПАДАНИЙ</span><div class="combo" id="combo">0 подряд</div><p class="rules">С третьего попадания подряд цель приносит 20 очков вместо 10. Ошибка сбрасывает серию.</p></div>
+      <div class="rules"><h2>Как играть</h2><p>Нажми на цель мышью или пальцем. На клавиатуре используй цифры <kbd>1</kbd> - <kbd>9</kbd>.</p><p>Промах или пропущенная цель отнимает жизнь. Всего три жизни.</p><p><kbd>Пробел</kbd> ставит игру на паузу. При уходе с вкладки пауза включается сама.</p></div>
+      <details><summary>О проекте</summary><p>Практическая работа № 2. Бородин Артём Александрович. HTML, CSS и JavaScript в одном файле. Код подготовлен с помощью AI.</p></details>
+    </aside>
+  </div>
+  <footer class="footer">Артём Бородин · 2026</footer>
+</main>
+<script>
+'use strict';
+// Состояние игры: очки, жизни, оставшееся время и серия попаданий.
+let score = 0;
+let lives = 3;
+let timeLeft = 30000;
+let combo = 0;
+let target = -1;
+let targetTimeLeft = 0;
+let status = 'ready';
+let lastTick = 0;
+let frameId = 0;
+const goal = 200;
+const speeds = { easy:2500, normal:1800, hard:1100 };
+const byId = id => document.getElementById(id);
+const board = byId('board');
+const difficulty = byId('difficulty');
+const cells = [];
+
+// Создаём девять кнопок. Одинаково работают мышь, касание и клавиатура.
+for (let index = 0; index < 9; index++) {
+  const cell = document.createElement('button');
+  cell.className = 'cell';
+  cell.innerHTML = '<span>' + (index + 1) + '</span>';
+  cell.disabled = true;
+  cell.addEventListener('click', () => hitCell(index));
+  board.appendChild(cell);
+  cells.push(cell);
+}
+
+function readBest() {
+  try { return Math.max(0, Number(localStorage.getItem('reaction-best-' + difficulty.value)) || 0); }
+  catch (error) { return 0; }
+}
+function saveBest() {
+  if (score > readBest()) {
+    try { localStorage.setItem('reaction-best-' + difficulty.value, String(score)); }
+    catch (error) { /* Игра работает и без доступа к хранилищу. */ }
+  }
+}
+function draw() {
+  byId('score').textContent = score;
+  byId('lives').textContent = lives;
+  byId('time').textContent = Math.ceil(timeLeft / 1000);
+  byId('combo').textContent = combo + ' подряд' + (combo >= 3 ? ' · x2' : '');
+  byId('best').textContent = readBest();
+  byId('goalText').textContent = score + ' / ' + goal;
+  byId('progressBar').style.width = Math.min(100, score / goal * 100) + '%';
+  byId('progress').setAttribute('aria-valuenow', Math.min(score, goal));
+  byId('start').disabled = status !== 'ready';
+  byId('pause').disabled = status !== 'playing' && status !== 'paused';
+  byId('pause').textContent = status === 'paused' ? 'Продолжить' : 'Пауза';
+  byId('restart').disabled = status === 'ready';
+  difficulty.disabled = status === 'playing' || status === 'paused';
+  board.classList.toggle('paused', status === 'paused');
+  cells.forEach((cell,index) => {
+    const active = index === target && status === 'playing';
+    cell.classList.toggle('target', active);
+    cell.disabled = status !== 'playing';
+    cell.setAttribute('aria-label', (active ? 'Цель в клетке ' : 'Клетка ') + (index + 1));
+  });
+}
+function newTarget() {
+  const available = cells.map((_,index) => index).filter(index => index !== target);
+  target = available[Math.floor(Math.random() * available.length)];
+  targetTimeLeft = speeds[difficulty.value];
+}
+function startGame() {
+  cancelAnimationFrame(frameId);
+  score = 0;
+  lives = 3;
+  timeLeft = 30000;
+  combo = 0;
+  target = -1;
+  status = 'playing';
+  byId('result').hidden = true;
+  cells.forEach(cell => cell.classList.remove('miss'));
+  byId('message').textContent = 'Нажимай на зелёную цель.';
+  newTarget();
+  lastTick = performance.now();
+  draw();
+  frameId = requestAnimationFrame(tick);
+  if (window.matchMedia('(max-width:760px)').matches) board.parentElement.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function finishGame(won, reason) {
+  status = 'finished';
+  cancelAnimationFrame(frameId);
+  target = -1;
+  saveBest();
+  byId('result').hidden = false;
+  byId('resultTitle').textContent = won ? 'Победа!' : 'Игра окончена';
+  byId('resultText').textContent = reason + ' Результат: ' + score + ' очков.';
+  byId('message').textContent = 'Нажми «Заново», чтобы сыграть ещё раз.';
+  draw();
+}
+function miss(reason) {
+  lives -= 1;
+  combo = 0;
+  byId('message').textContent = reason + ' Минус одна жизнь.';
+  if (lives <= 0) { finishGame(false, 'Закончились жизни.'); return; }
+  newTarget();
+  draw();
+}
+function updateClock(now) {
+  const elapsed = Math.max(0, now - lastTick);
+  lastTick = now;
+  timeLeft = Math.max(0, timeLeft - elapsed);
+  targetTimeLeft -= elapsed;
+  if (timeLeft <= 0) { finishGame(false, 'Время вышло.'); return false; }
+  if (targetTimeLeft <= 0) { miss('Цель пропущена.'); return false; }
+  return true;
+}
+function hitCell(index) {
+  if (status !== 'playing' || !Number.isInteger(index) || index < 0 || index > 8) return;
+  if (!updateClock(performance.now())) return;
+  if (index !== target) { miss('Промах.'); return; }
+  combo += 1;
+  // Challenge: после трёх точных попаданий включается двойная награда.
+  const points = combo >= 3 ? 20 : 10;
+  score += points;
+  byId('message').textContent = '+' + points + ' очков.' + (combo >= 3 ? ' Серия x2!' : ' Точное попадание.');
+  if (score >= goal) { finishGame(true, 'Цель в 200 очков достигнута.'); return; }
+  newTarget();
+  draw();
+}
+function tick(now) {
+  if (status !== 'playing') return;
+  updateClock(now);
+  if (status === 'playing') { draw(); frameId = requestAnimationFrame(tick); }
+}
+function togglePause() {
+  if (status === 'playing') {
+    updateClock(performance.now());
+    if (status !== 'playing') return;
+    status = 'paused';
+    cancelAnimationFrame(frameId);
+    byId('message').textContent = 'Пауза. Время и жизни сохранены.';
+  } else if (status === 'paused') {
+    status = 'playing';
+    lastTick = performance.now();
+    byId('message').textContent = 'Продолжаем. Нажимай на цель.';
+    frameId = requestAnimationFrame(tick);
+  }
+  draw();
+}
+byId('start').addEventListener('click', startGame);
+byId('restart').addEventListener('click', startGame);
+byId('pause').addEventListener('click', togglePause);
+difficulty.addEventListener('change', draw);
+document.addEventListener('keydown', event => {
+  if (event.repeat || event.target.matches('select,input,textarea')) return;
+  if (/^[1-9]$/.test(event.key)) { event.preventDefault(); hitCell(Number(event.key)-1); }
+  if (event.code === 'Space' && (status === 'playing' || status === 'paused')) { event.preventDefault(); togglePause(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && status === 'playing') togglePause(); });
+draw();
+// В браузерах с поддержкой WebMCP доступны те же действия, что и на экране.
+function gameState() { return {status,score,lives,timeLeft:Math.ceil(timeLeft/1000),combo,targetCell:status==='playing'?target+1:null}; }
+if (document.modelContext?.registerTool) {
+  const lifecycle = new AbortController();
+  const register = tool => Promise.resolve(document.modelContext.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{});
+  register({name:'read_reaction_game',description:'Read the visible reaction game state.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:()=>gameState()});
+  register({name:'play_reaction_game',description:'Start, restart, pause, resume, or hit a numbered cell in the reaction game. A wrong hit loses a life.',inputSchema:{type:'object',properties:{action:{type:'string',enum:['start','restart','pause','resume','hit']},cell:{type:'integer',minimum:1,maximum:9}},required:['action'],additionalProperties:false},annotations:{readOnlyHint:false},execute:input=>{
+    if(!input || Object.keys(input).some(key=>!['action','cell'].includes(key))) throw new Error('Invalid input');
+    const {action,cell}=input;
+    if(action==='start' && status==='ready') startGame();
+    else if(action==='restart' && status!=='ready') startGame();
+    else if(action==='pause' && status==='playing') togglePause();
+    else if(action==='resume' && status==='paused') togglePause();
+    else if(action==='hit' && status==='playing' && Number.isInteger(cell) && cell>=1 && cell<=9) hitCell(cell-1);
+    else throw new Error('Action is unavailable or cell is invalid');
+    return gameState();
+  }});
+  window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
+}
+</script>
+</body>
+</html>
