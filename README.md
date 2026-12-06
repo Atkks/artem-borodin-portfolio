@@ -24,7 +24,7 @@
 | 4 | Мой прогресс: Web + Telegram | Общая Google-таблица для сайта и Telegram-бота, привычки и задачи со сроком | [Описание и запуск](projects/smart-tracker/README.md) |
 | 5 | Мой киновечер — MovieMatch | Настоящие фильмы из TMDB, ручные фильтры, AI-фраза, избранное и отдельный ML-эксперимент | [Разбор](moviematch.html), [запуск Python](projects/moviematch/README.md) |
 
-П1–П3 работают прямо в браузере и открываются внутри портфолио. П4 работает на Google Apps Script: [сайт](https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec), [бот](https://t.me/borodin_artem_progress_bot). Для П5 есть [веб-демо](https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies); исходное приложение запускается через Streamlit. Порядок запуска и состав файлов сохранены в README соответствующих проектов.
+П1–П3 работают прямо в браузере и открываются внутри портфолио. П4 работает на Google Apps Script: [сайт](https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec), [бот](https://t.me/borodin_artem_progress_bot). Для П5 есть [веб-демо](https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies); исходное приложение запускается через Streamlit. Порядок запуска и состав файлов сохранены в README соответствующих проектов.
 
 ## Технологии
 

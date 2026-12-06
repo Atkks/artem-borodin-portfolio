@@ -29,7 +29,7 @@ window.PORTFOLIO = {
       description:{ru:'Сайт и Telegram-бот работают с одной Google-таблицей. Добавления и отметки видны в обоих интерфейсах; есть задачи со сроком, статистика и AI Coach.',en:'A website and Telegram bot share one Google spreadsheet. Both show additions and completion; the app includes deadlines, statistics and an AI Coach.'},
       learned:{ru:'Общий backend двух интерфейсов, HTTP, webhook и облачное хранение.',en:'A shared backend for two interfaces, HTTP, webhooks and cloud storage.'},
       contribution:{ru:'С помощью Codex добавил категории, расписание, серии, XP, колесо баланса, отдельные профили и привязку Telegram.',en:'With Codex, I added categories, schedules, streaks, XP, a balance wheel, separate profiles and Telegram linking.'},
-      publicDemo:'https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec',
+      publicDemo:'https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec',
       bot:'https://t.me/borodin_artem_progress_bot',
       code:[['Code.gs','projects/smart-tracker/Code.gs'],['Index.html','projects/smart-tracker/Index.html']]},
     {id:'moviematch',number:'05',title:{ru:'Мой киновечер',en:'My movie night'},kind:{ru:'MovieMatch',en:'MovieMatch'},
@@ -37,7 +37,7 @@ window.PORTFOLIO = {
       description:{ru:'Приложение подбирает фильмы под настроение, компанию и выбранные условия. Названия, рейтинги и постеры приходят из TMDB, а Gemini превращает обычную фразу в фильтры.',en:'An app that matches films to the mood, company and selected preferences. Titles, ratings and posters come from TMDB; Gemini turns a sentence into filters.'},
       learned:{ru:'Параметры GET-запроса, JSON, обработка ошибок API и разница между алгоритмом подбора и ML.',en:'GET parameters, JSON, API error handling and the difference between filtering and machine learning.'},
       contribution:{ru:'С помощью Codex добавил жанры и длительность, избранное, трейлеры, объяснения и строгую проверку AI-фильтров. Отдельно выполнен ML-эксперимент.',en:'With Codex, I added genres and duration, favourites, trailers, explanations and strict AI-filter validation. A separate ML experiment was completed.'},
-      publicDemo:'https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies',
+      publicDemo:'https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies',
       casePage:'moviematch.html',
       code:[['app.py','projects/moviematch/app.py'],['movie_api.py','projects/moviematch/movie_api.py'],['requirements.txt','projects/moviematch/requirements.txt'],['config.json','projects/moviematch/config.json'],['regression_demo.py','projects/moviematch/regression_demo.py'],['README.md','projects/moviematch/README.md']]}
   ],

@@ -8,8 +8,8 @@ https://github.com/Atkks/artem-borodin-portfolio
 Локальное открытие: распаковать portfolio.zip и открыть index.html.
 
 П4 — Web:
-https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec
+https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec
 П4 — Telegram:
 https://t.me/borodin_artem_progress_bot
 П5 — Web:
-https://script.google.com/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies
+https://script.google.com/a/~/macros/s/AKfycbz4BqZnk5hy9-yBEggZ1MRVNlBFeGAHwxc2h--oXplP2DahQ_i55pmG3BBM4QXL8cEe/exec?app=movies
